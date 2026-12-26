@@ -32,10 +32,17 @@ photoInput.addEventListener("change", function() {
     ];
     const ideasDiv = document.getElementById("ideas");
 
-    function showIdeas(limit){
+
+     async function showIdeas(limit){
+        let ideas = sampleIdeas;
+        if(location.hostname === "localhost"){
+            const response = await fetch("http://localhost:8080/ideas");
+            list = await response.json();
+            console.log("Loaded from java");
+        }
         ideasDiv.innerHTML = "";
         let total = 0;
-        for (const item of sampleIdeas){
+        for (const item of list){
             if(total + item.price <= limit){
                 total = total + item.price;
                 const card = document.createElement("a");
