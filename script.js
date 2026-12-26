@@ -7,9 +7,9 @@ photoInput.addEventListener("change", function() {
         preview.src = URL.createObjectURL(file);
         preview.hidden = false;
     }
-
+});
     const budget = document.getElementById("budget");
-    const ideasButton = document.getElementById("ideasBtn");
+    const ideasBtn = document.getElementById("ideasBtn");
     const message = document.getElementById("message");
 
     ideasBtn.addEventListener("click", function() {
@@ -18,7 +18,6 @@ photoInput.addEventListener("change", function() {
         }else if (budget.value < 100){
             message.textContent = "Enter a budget of atleast 100 rs.";
         }else{
-            message.textContent = "Ideas for Rs " + budget.value + "coming soon.";  
+            message.textContent = "Ideas for Rs " + budget.value + " coming soon.";  
         }
     })
-});
