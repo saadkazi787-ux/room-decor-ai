@@ -13,11 +13,37 @@ photoInput.addEventListener("change", function() {
     const message = document.getElementById("message");
 
     ideasBtn.addEventListener("click", function() {
+        ideasDiv.innerHTML = "";
         if (!photoInput.files[0]){
             message.textContent = "Please choose a photo first.";
         }else if (budget.value < 100){
             message.textContent = "Enter a budget of atleast 100 rs.";
         }else{
-            message.textContent = "Ideas for Rs " + budget.value + " coming soon.";  
+            message.textContent = "Sample ideas (estimated prices):";  
+            showIdeas(Number(budget.value));
         }
     })
+
+    const sampleIdeas = [
+        { name: "Cable clips", price: 99 },
+        { name: "Desk Organizer", price: 199 },
+        { name: "Study posters", price: 149 },
+        { name: "LED Study Lamps", price: 299 }
+    ];
+    const ideasDiv = document.getElementById("ideas");
+
+    function showIdeas(limit){
+        ideasDiv.innerHTML = "";
+        let total = 0;
+        for (const item of sampleIdeas){
+            if(total + item.price <= limit){
+                total = total + item.price;
+                const card = document.createElement("a");
+                card.textContent = item.name + " - Rs " + item.price;
+                card.href = "https://www.meesho.com/search?q=" + encodeURIComponent(item.name);
+                card.target = "_blank";
+                card.className = "card";
+                ideasDiv.appendChild(card);
+            }
+        }
+    }

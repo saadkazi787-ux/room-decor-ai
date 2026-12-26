@@ -38,3 +38,11 @@ body{
    border:none;
    cursor:pointer;
  }
+ .card{
+   display:block;
+   margin:8px 0;
+   padding: 12px;
+   border: 1px solid #add;
+   border-radius: 8px;
+   color:#3d2c23;
+ }
