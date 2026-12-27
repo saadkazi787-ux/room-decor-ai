@@ -36,7 +36,7 @@ photoInput.addEventListener("change", function() {
      async function showIdeas(limit){
         let ideas = sampleIdeas;
         if(location.hostname === "localhost"){
-            const response = await fetch("http://localhost:8080/ideas");
+            const response = await fetch("http://localhost:8080/ideas?budget=" + limit);
             list = await response.json();
             console.log("Loaded from java");
         }
