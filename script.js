@@ -34,12 +34,17 @@ photoInput.addEventListener("change", function() {
 
 
      async function showIdeas(limit){
-        let ideas = sampleIdeas;
-        if(location.hostname === "localhost"){
-            const response = await fetch("http://localhost:8080/ideas?budget=" + limit);
-            list = await response.json();
-            console.log("Loaded from java");
-        }
+        let list = sampleIdeas;
+        const api = location.hostname === "localhost"
+    ? "http://localhost:8080"
+    : "https://roomify-backend-b5t9.onrender.com";
+  try {
+    const response = await fetch(api + "/ideas?budget=" + limit);
+    list = await response.json();
+    console.log("Loaded from Java");
+  } catch (error) {
+    console.log("Backend not reachable, using sample list");
+  }
         ideasDiv.innerHTML = "";
         let total = 0;
         for (const item of list){
